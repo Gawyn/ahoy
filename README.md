@@ -308,6 +308,12 @@ Set other [cookie options](https://api.rubyonrails.org/classes/ActionDispatch/Co
 Ahoy.cookie_options = {same_site: :lax}
 ```
 
+For JavaScript tracking, you can configure the cookie path:
+
+```javascript
+ahoy.configure({cookiePath: "/admin"});
+```
+
 You can also [disable cookies](#anonymity-sets--cookies)
 
 ### Token Generation

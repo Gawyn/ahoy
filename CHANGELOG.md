@@ -1,3 +1,7 @@
+## Unreleased
+
+- Added `cookiePath` option for JavaScript tracking to configure cookie path
+
 ## 5.4.1 (2025-09-30)
 
 - Fixed deprecation warning with Rack 3.1+

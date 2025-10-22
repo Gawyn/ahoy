@@ -14,9 +14,10 @@
   // https://www.quirksmode.org/js/cookies.html
 
   var Cookies = {
-    set: function (name, value, ttl, domain) {
+    set: function (name, value, ttl, domain, path) {
       var expires = "";
       var cookieDomain = "";
+      var cookiePath = path || "/";
       if (ttl) {
         var date = new Date();
         date.setTime(date.getTime() + (ttl * 60 * 1000));
@@ -25,7 +26,7 @@
       if (domain) {
         cookieDomain = "; domain=" + domain;
       }
-      document.cookie = name + "=" + escape(value) + expires + cookieDomain + "; path=/; samesite=lax";
+      document.cookie = name + "=" + escape(value) + expires + cookieDomain + "; path=" + cookiePath + "; samesite=lax";
     },
     get: function (name) {
       var i, c;
@@ -55,6 +56,7 @@
     trackVisits: true,
     cookies: true,
     cookieDomain: null,
+    cookiePath: "/",
     headers: {},
     visitParams: {},
     withCredentials: false,
@@ -111,7 +113,7 @@
   // cookies
 
   function setCookie(name, value, ttl) {
-    Cookies.set(name, value, ttl, config.cookieDomain || config.domain);
+    Cookies.set(name, value, ttl, config.cookieDomain || config.domain, config.cookiePath);
   }
 
   function getCookie(name) {
@@ -119,7 +121,7 @@
   }
 
   function destroyCookie(name) {
-    Cookies.set(name, "", -1);
+    Cookies.set(name, "", -1, config.cookieDomain || config.domain, config.cookiePath);
   }
 
   function log(message) {
